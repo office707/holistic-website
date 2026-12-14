@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz | Norbu</title>
+  <meta name="description" content="A short non-medical quiz that helps visitors choose a starting point in the Norbu acupuncture directory.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site-shell.css?v=20261116-9">
+  <link rel="stylesheet" href="compass-pages.css?v=20261116-9">
+</head>
+<body id="norbu-interior" class="compass-page site-layout quiz-page norbu-site-page">
+  <div class="page" id="top">
+    <header class="topbar norbu-topbar">
+      <a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a>
+      <div class="shell" id="site-shell">
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="therapies.html">Explore therapies</a>
+          <a href="practitioners.html">Find a practice</a>
+          <a class="active" aria-current="page" href="quiz.html">Quiz</a>
+          <a href="blog.html">Blog</a>
+          <a href="faq.html">FAQ</a>
+          <a href="platform.html">Portal</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      </div>
+      <a class="book-btn" href="practitioners.html">Open finder</a>
+    </header>
+
+    <main class="quiz-main">
+      <div class="cp-topline"><div><a href="index.html">Norbu</a><span aria-hidden="true">/</span><span>Find your starting point</span></div><button type="button" id="page-motion-toggle" aria-pressed="false">Pause animation</button></div>
+      <section class="quiz-hero card">
+        <div>
+          <span class="norbu-kicker">Find your direction</span>
+          <h1>A few questions.<br><em>A clearer starting point.</em></h1>
+          <p>Answer a few simple questions to choose a search direction. The quiz does not diagnose, rank therapists, or recommend treatment.</p>
+        </div>
+        <a class="btn btn-secondary" href="practitioners.html">Skip to finder</a>
+      </section>
+
+      <section class="quiz-layout">
+        <form class="quiz-card card" id="quiz-form"><div class="cp-quiz-progress"><span>Your starting point</span><span id="quiz-progress-copy" role="status">0 of 3 sections completed</span><div><span id="quiz-progress-bar"></span></div></div>
+          <fieldset class="quiz-step">
+            <legend>What topic should your search start with?</legend>
+            <label><input type="radio" name="goal" value="Fertility acupuncture" required><span>Fertility, IVF, or cycle-related focus</span></label>
+            <label><input type="radio" name="goal" value="Pain acupuncture"><span>Pain, tension, headaches, or sports recovery</span></label>
+            <label><input type="radio" name="goal" value="Stress and sleep acupuncture"><span>Stress, sleep, burnout, or regulation</span></label>
+            <label><input type="radio" name="goal" value="Women's health acupuncture"><span>Menstrual health, menopause, or hormonal focus</span></label>
+            <label><input type="radio" name="goal" value="Traditional Chinese Medicine"><span>Broader Traditional Chinese Medicine profile</span></label>
+            <label><input type="radio" name="goal" value="Cosmetic acupuncture"><span>Cosmetic or facial acupuncture focus</span></label>
+          </fieldset>
+
+          <fieldset class="quiz-step">
+            <legend>Which city do you want to browse first?</legend>
+            <label><input type="radio" name="city" value="all" required><span>Show all cities</span></label>
+            <label><input type="radio" name="city" value="Amsterdam"><span>Amsterdam</span></label>
+            <label><input type="radio" name="city" value="Rotterdam"><span>Rotterdam</span></label>
+            <label><input type="radio" name="city" value="Utrecht"><span>Utrecht</span></label>
+            <label><input type="radio" name="city" value="Den Haag"><span>The Hague</span></label>
+            <label><input type="radio" name="city" value="Eindhoven"><span>Eindhoven</span></label>
+          </fieldset>
+
+          <fieldset class="quiz-step">
+            <legend>How much profile detail do you want to see?</legend>
+            <label><input type="radio" name="availability" value="all" required><span>Show all listing statuses</span></label>
+            <label><input type="radio" name="availability" value="Map search ready"><span>Google Maps search ready</span></label>
+            <label><input type="radio" name="availability" value="Profile details available"><span>Profile details available</span></label>
+            <label><input type="radio" name="availability" value="Needs confirmation"><span>Needs confirmation is fine</span></label>
+          </fieldset>
+
+          <button class="btn btn-primary quiz-submit" type="submit">Find a starting point</button>
+        </form>
+
+        <aside class="quiz-result card" id="quiz-result" hidden>
+          <span class="profile-kicker">Search direction</span>
+          <h2 id="quiz-result-title">Start with a category</h2>
+          <p id="quiz-result-copy"></p>
+          <div class="quiz-result-actions">
+            <a class="btn btn-primary" id="quiz-result-link" href="practitioners.html">Open matching listings</a>
+            <button class="btn btn-secondary" id="quiz-reset" type="button">Try again</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer compass-footer">
+      <div class="cf-lead"><div><span class="cf-eyebrow">Your compass for complementary care</span><h2>A little curiosity.<br><em>Your next direction.</em></h2></div><a class="cf-action" href="practitioners.html">Explore practices <span aria-hidden="true">→</span></a></div>
+      <div class="cf-grid"><div class="cf-brand"><a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a><p>Discover approaches, compare practice listings and find your own starting point in the Netherlands.</p></div><nav aria-label="Explore Norbu"><h3>Explore</h3><a href="practitioners.html">Find a practice</a><a href="therapies.html">Therapies & approaches</a><a href="quiz.html">Find your starting point</a></nav><nav aria-label="About Norbu"><h3>Get to know Norbu</h3><a href="about.html">Our approach</a><a href="faq.html">Questions & answers</a><a href="blog.html">The journal</a></nav><nav aria-label="Practices by city"><h3>Closer to you</h3><a href="practitioners.html?city=Amsterdam">Amsterdam</a><a href="practitioners.html?city=Rotterdam">Rotterdam</a><a href="practitioners.html?city=Utrecht">Utrecht</a><a href="practitioners.html">All locations →</a></nav></div>
+      <div class="cf-bottom"><span>© <span data-footer-year>2026</span> Norbu</span><span>A directory to explore. Confirm details directly with the practice.</span><a href="#top" data-back-to-top>Back to top ↑</a></div>
+    </footer>
+  </div>
+  <script src="script.js?v=20261116-8" defer></script>
+  <script src="site-shell.js?v=20261116-9" defer></script>
+  <script src="compass-pages.js?v=20261116-8" defer></script>
+</body>
+</html>
+
+
+
+
+
+
