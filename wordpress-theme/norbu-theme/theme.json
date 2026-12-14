@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1120px"
+    },
+    "color": {
+      "palette": [
+        { "slug": "ink", "color": "#0b2639", "name": "Norbu ink" },
+        { "slug": "cream", "color": "#f6f2e8", "name": "Norbu cream" },
+        { "slug": "sage", "color": "#aab69b", "name": "Norbu sage" },
+        { "slug": "white", "color": "#ffffff", "name": "White" }
+      ]
+    },
+    "typography": {
+      "fluid": true
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#f6f2e8",
+      "text": "#0b2639"
+    }
+  }
+}

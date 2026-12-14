@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Therapist Profile | Norbu</title>
+  <meta name="description" content="View an acupuncture profile on Norbu, then continue to Google Maps for location details and any reviews available on Google.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profile-reviews.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site-shell.css?v=20261116-9">
+  <link rel="stylesheet" href="compass-pages.css?v=20261116-9">
+  <link rel="stylesheet" href="discovery.css?v=20261117-1">
+</head>
+<body id="norbu-interior" class="compass-page site-layout practitioner-profile-page norbu-profile-page">
+  <div class="page" id="top">
+    <header class="topbar norbu-topbar">
+      <a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a>
+      <div class="shell" id="site-shell">
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="therapies.html">Explore therapies</a>
+          <a class="active" aria-current="page" href="practitioners.html">Find a practice</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="blog.html">Blog</a>
+          <a href="faq.html">FAQ</a>
+          <a href="platform.html">Portal</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      </div>
+      <a class="book-btn" href="practitioners.html">Open finder</a>
+    </header>
+
+    <main class="profile-main" id="practitioner-profile">
+      <div class="cp-topline"><div><a href="index.html">Norbu</a><span aria-hidden="true">/</span><span>Practice profile</span></div><button type="button" id="page-motion-toggle" aria-pressed="false">Pause animation</button></div>
+      <nav class="profile-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="practitioners.html">Find a therapist</a><span>/</span><span id="profile-breadcrumb-name">Profile</span></nav>
+
+      <section class="profile-hero">
+        <div class="profile-portrait"><img id="profile-image" src="" alt=""><span class="profile-availability" id="profile-availability"></span></div>
+        <div class="profile-hero-copy">
+          <span class="profile-kicker" id="profile-specialty"></span>
+          <h1 id="profile-name">Therapist profile</h1>
+          <p class="profile-focus" id="profile-focus"></p>
+          <p id="profile-bio"></p>
+          <div class="profile-facts">
+            <div><strong id="profile-experience"></strong><span>Practice</span></div>
+            <div><strong id="profile-clinic"></strong><span>City</span></div>
+            <div><strong id="profile-source"></strong><span>Profile source</span></div>
+          </div>
+          <div class="profile-actions"><a class="btn btn-primary" id="profile-map-link-hero" href="https://www.google.com/maps/search/?api=1&query=acupuncture%20Netherlands" target="_blank" rel="noreferrer">Open Google Maps</a><a class="btn btn-secondary" href="#practice-calendar">Calendar preview</a><a class="btn btn-secondary" href="practitioners.html">Back to finder</a></div>
+        </div>
+      </section>
+
+      <section class="profile-content-grid">
+        <article class="profile-panel"><span class="profile-kicker">Profile details</span><h2>Information to compare before you continue.</h2><p id="profile-approach"></p><h3>Focus areas</h3><div class="profile-tag-list" id="profile-therapies"></div></article>
+        <article class="profile-panel"><span class="profile-kicker">Background</span><h2>Listed training and profile notes</h2><ul class="profile-education" id="profile-education"></ul></article>
+      </section>
+
+      <section class="profile-content-grid profile-content-grid--map-review">
+        <article class="profile-panel profile-map-card">
+          <span class="profile-kicker">Map</span>
+          <h2>Google Maps search</h2>
+          <p>Norbu opens a Google Maps search for this city and focus area. Check the practice details on Google before visiting.</p>
+          <div class="practitioner-map-frame profile-map-frame"><iframe id="profile-map" title="Therapist map location" src="https://www.google.com/maps?q=acupuncture%20Netherlands&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="btn btn-secondary" id="profile-map-link" href="https://www.google.com/maps/search/?api=1&query=acupuncture%20Netherlands" target="_blank" rel="noreferrer">Open in Google Maps</a>
+        </article>
+
+        <article class="profile-panel profile-review-card" id="profile-reviews">
+          <span class="profile-kicker">Google Maps</span>
+          <h2>Reviews from Google</h2>
+          <p id="google-reviews-status" role="status">Google reviews are not available on this profile yet. You can check the practice on Google Maps.</p>
+          <div id="google-reviews-content" hidden>
+            <div class="google-review-rating" id="google-review-rating"></div>
+            <p class="google-review-source">Source: Google Maps · Google provides a selection of up to five reviews.</p>
+            <p id="google-review-practice"></p>
+            <div id="google-review-attributions"></div>
+            <div id="google-review-list"></div>
+          </div>
+          <div class="profile-external-actions">
+            <a class="btn btn-primary" id="profile-google-review-link" href="https://www.google.com/maps/search/?api=1&query=acupuncture%20Netherlands" target="_blank" rel="noreferrer">Reviews on Google</a>
+            <a class="btn btn-secondary" id="profile-source-link" href="#" target="_blank" rel="noreferrer">Original profile</a>
+            <a class="btn btn-secondary" id="profile-website-link" href="#" target="_blank" rel="noreferrer">Practice website</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="availability-section" id="practice-calendar"><div><span class="cp-eyebrow">Appointment calendar</span><h2>A clearer view<br>of the next step.</h2><p>Calendar design preview. No confirmed appointment availability is connected for this practice yet. Contact the practice directly to check its real schedule.</p></div><div data-appointment-preview data-practice-calendar></div></section>
+      <section class="profile-booking-card"><div><span class="profile-kicker">Current scope</span><h2>Profiles and Google Maps first.</h2><p>This version focuses on comparing listed profile details and continuing to Google for map context and external reviews. Direct contact, exact addresses, and scheduling can be added later.</p></div><a class="btn btn-primary" href="practitioners.html">Back to finder</a></section>
+    </main>
+
+    <footer class="site-footer compass-footer">
+      <div class="cf-lead"><div><span class="cf-eyebrow">Your compass for complementary care</span><h2>A little curiosity.<br><em>Your next direction.</em></h2></div><a class="cf-action" href="practitioners.html">Explore practices <span aria-hidden="true">→</span></a></div>
+      <div class="cf-grid"><div class="cf-brand"><a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a><p>Discover approaches, compare practice listings and find your own starting point in the Netherlands.</p></div><nav aria-label="Explore Norbu"><h3>Explore</h3><a href="practitioners.html">Find a practice</a><a href="therapies.html">Therapies & approaches</a><a href="quiz.html">Find your starting point</a></nav><nav aria-label="About Norbu"><h3>Get to know Norbu</h3><a href="about.html">Our approach</a><a href="faq.html">Questions & answers</a><a href="blog.html">The journal</a></nav><nav aria-label="Practices by city"><h3>Closer to you</h3><a href="practitioners.html?city=Amsterdam">Amsterdam</a><a href="practitioners.html?city=Rotterdam">Rotterdam</a><a href="practitioners.html?city=Utrecht">Utrecht</a><a href="practitioners.html">All locations →</a></nav></div>
+      <div class="cf-bottom"><span>© <span data-footer-year>2026</span> Norbu</span><span>A directory to explore. Confirm details directly with the practice.</span><a href="#top" data-back-to-top>Back to top ↑</a></div>
+    </footer>
+  </div>
+  <script src="practitioners-data.js?v=20261006-3" defer></script>
+  <script src="script.js?v=20261116-8" defer></script>
+  <script src="maps-config.js" defer></script>
+  <script src="google-places.js" defer></script>
+  <script src="profile-reviews.js" defer></script>
+  <script src="site-shell.js?v=20261116-9" defer></script>
+  <script src="compass-pages.js?v=20261116-8" defer></script>
+  <script src="appointment-preview.js?v=20261117-1" defer></script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Acupuncturists in The Netherlands | Norbu</title>
+  <meta name="description" content="Search acupuncture profiles in The Netherlands by city and focus area, then continue to Google Maps for location details and any reviews available on Google.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="finder-layout.css?v=20261116-2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site-shell.css?v=20261116-9">
+  <link rel="stylesheet" href="compass-pages.css?v=20261116-10">
+  <link rel="stylesheet" href="discovery.css?v=20261117-1">
+</head>
+<body id="norbu-interior" class="compass-page site-layout directory-page norbu-finder-page">
+  <div class="page" id="top">
+    <header class="topbar norbu-topbar">
+      <a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a>
+      <div class="shell" id="site-shell">
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="therapies.html">Explore therapies</a>
+          <a class="active" aria-current="page" href="practitioners.html">Find a practice</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="blog.html">Blog</a>
+          <a href="faq.html">FAQ</a>
+          <a href="platform.html">Portal</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      </div>
+      <a class="book-btn" href="practitioners.html">Open finder</a>
+    </header>
+
+    <main class="directory-main">
+      <div class="cp-topline"><div><a href="index.html">Norbu</a><span aria-hidden="true">/</span><span>Find a practice</span></div><button type="button" id="page-motion-toggle" aria-pressed="false">Pause animation</button></div>
+      <section class="finder-search-bar" aria-label="Search practices">
+        <div><span class="norbu-kicker">Find your care</span><h1>Acupuncture, closer to you.</h1></div>
+        <form class="norbu-quick-search finder-search-box" action="#directory-list">
+          <label for="filter-search">Where or what are you looking for?</label>
+          <div class="finder-search-row"><div class="finder-search-input" data-city-picker data-city-target="filter-location" data-city-free-text><input class="city-picker-input" id="filter-search" type="search" placeholder="City, practice or focus area" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="finder-city-suggestions"><ul class="city-picker-list" id="finder-city-suggestions" role="listbox" aria-label="Suggested cities" hidden></ul><span class="city-picker-status" role="status"></span></div><button class="btn btn-primary" type="submit">Search <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+
+      <section class="directory-filters card" aria-label="Filter acupuncturists">
+        
+        <div class="directory-controls">
+          <label class="filter-field"><span>Specialization</span><select id="filter-specialty"><option value="all">All specializations</option><option value="Fertility acupuncture">Fertility acupuncture</option><option value="Pain acupuncture">Pain acupuncture</option><option value="Stress and sleep acupuncture">Stress and sleep acupuncture</option><option value="Women's health acupuncture">Women's health acupuncture</option><option value="Traditional Chinese Medicine">Traditional Chinese Medicine</option><option value="Cosmetic acupuncture">Cosmetic acupuncture</option></select></label>
+          <label class="filter-field"><span>City</span><select id="filter-location"><option value="all">All cities</option><option value="Amsterdam">Amsterdam</option><option value="Rotterdam">Rotterdam</option><option value="Utrecht">Utrecht</option><option value="The Hague">The Hague</option><option value="Eindhoven">Eindhoven</option></select></label>
+          <label class="filter-field"><span>Listing status</span><select id="filter-availability"><option value="all">Any listing status</option><option value="Map search ready">Map search ready</option><option value="Profile details available">Profile details available</option><option value="Needs confirmation">Needs confirmation</option></select></label>
+          <button id="filter-reset" class="btn btn-secondary directory-reset-btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <div class="finder-view-switch" role="group" aria-label="Results view">
+        <button type="button" data-finder-view="list" aria-pressed="true" aria-controls="directory-list">List</button>
+        <button type="button" data-finder-view="map" aria-pressed="false" aria-controls="directory-map-panel">Map</button>
+      </div>
+      <section class="directory-layout" data-finder-view="list">
+        <div class="directory-results-column">
+          <div class="finder-results-heading"><h2>Explore practices</h2><p id="directory-results-copy" role="status">Loading profiles…</p></div>
+          <div class="directory-list" id="directory-list" aria-live="polite"></div>
+          <nav class="directory-pagination" id="directory-pagination" aria-label="Therapist result pages">
+            <button class="btn btn-secondary" id="directory-page-previous" type="button">Previous</button>
+            <span id="directory-page-status" aria-live="polite">Page 1</span>
+            <button class="btn btn-primary" id="directory-page-next" type="button">Next</button>
+          </nav>
+        </div>
+        <aside class="directory-map-panel card" id="directory-map-panel">
+          <div class="finder-map-surface">
+            <div id="finder-google-map" aria-label="Practices on Google Maps" hidden></div>
+            <div class="practitioner-map-frame directory-map-frame"><iframe id="directory-map" title="Google Maps location for selected therapist" src="https://www.google.com/maps?q=acupuncture%20Netherlands&z=7&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <p class="finder-map-status" id="finder-map-status" role="status">Select a profile to explore its location on Google Maps.</p><a id="finder-location-source" class="finder-location-source" href="https://www.pdok.nl/introductie/-/article/basisregistratie-adressen-en-gebouwen-ba-1" target="_blank" rel="noopener noreferrer" hidden>Locations: PDOK / BAG</a>
+          </div>
+          <div class="directory-map-copy" id="finder-map-preview">
+            <button class="finder-preview-close" type="button" aria-label="Close selected practice preview">×</button>
+            <img id="finder-preview-image" src="norbu-profile-placeholder.svg" alt="" class="finder-preview-image">
+            <div class="finder-preview-body">
+            <span class="practitioner-map-kicker">Selected therapist</span>
+            <h3 id="directory-name">Sanne de Vries</h3>
+            <p id="directory-specialty">Fertility acupuncture - Amsterdam - Map search ready</p>
+            <p id="directory-bio">Select a profile to view its focus area and Google Maps search.</p>
+            <div class="directory-review-summary" id="directory-review-summary"><strong>Google Maps</strong><span>Open Google Maps to check location details and any reviews available on Google.</span></div>
+            <div class="directory-map-actions">
+              <a id="directory-profile-link" class="btn btn-secondary" href="practitioner-detail.html?id=sanne-de-vries">View profile</a>
+              <a id="directory-map-link" class="btn btn-primary practitioner-map-link" href="https://www.google.com/maps/search/?api=1&query=fertility%20acupuncture%20Amsterdam%20Netherlands" target="_blank" rel="noreferrer">Open Google Maps</a>
+            </div>
+          </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer compass-footer">
+      <div class="cf-lead"><div><span class="cf-eyebrow">Your compass for complementary care</span><h2>A little curiosity.<br><em>Your next direction.</em></h2></div><a class="cf-action" href="practitioners.html">Explore practices <span aria-hidden="true">→</span></a></div>
+      <div class="cf-grid"><div class="cf-brand"><a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a><p>Discover approaches, compare practice listings and find your own starting point in the Netherlands.</p></div><nav aria-label="Explore Norbu"><h3>Explore</h3><a href="practitioners.html">Find a practice</a><a href="therapies.html">Therapies & approaches</a><a href="quiz.html">Find your starting point</a></nav><nav aria-label="About Norbu"><h3>Get to know Norbu</h3><a href="about.html">Our approach</a><a href="faq.html">Questions & answers</a><a href="blog.html">The journal</a></nav><nav aria-label="Practices by city"><h3>Closer to you</h3><a href="practitioners.html?city=Amsterdam">Amsterdam</a><a href="practitioners.html?city=Rotterdam">Rotterdam</a><a href="practitioners.html?city=Utrecht">Utrecht</a><a href="practitioners.html">All locations →</a></nav></div>
+      <div class="cf-bottom"><span>© <span data-footer-year>2026</span> Norbu</span><span>A directory to explore. Confirm details directly with the practice.</span><a href="#top" data-back-to-top>Back to top ↑</a></div>
+    </footer>
+  </div>
+  <script src="practitioners-data.js?v=20261006-3" defer></script>
+  <script src="maps-config.js" defer></script>
+  <script src="practitioner-locations.js?v=20261116-10" defer></script>
+  <script src="map-clusters.js?v=20261116-10" defer></script>
+  <script src="finder-map.js?v=20261116-10" defer></script>
+  <script src="script.js?v=20261116-8" defer></script>
+  <script src="site-shell.js?v=20261116-9" defer></script>
+  <script src="compass-pages.js?v=20261116-8" defer></script>
+  <script src="city-picker.js?v=20261117-1" defer></script>
+</body>
+</html>
+
+
+
+
+
+

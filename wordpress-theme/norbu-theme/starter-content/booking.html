@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Book an Appointment | Norbu</title><meta name="description" content="Choose a Norbu therapist, appointment type, date, and time."><link rel="stylesheet" href="style.css"><link rel="icon" type="image/svg+xml" href="favicon.svg">  <link rel="stylesheet" href="site-shell.css?v=20261116-9">
+  <link rel="stylesheet" href="compass-pages.css?v=20261116-9">
+</head>
+<body id="norbu-interior" class="compass-page site-layout booking-page mvp-profile-page"><div class="page" id="top">
+<header class="topbar norbu-topbar">
+      <a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a>
+      <div class="shell" id="site-shell">
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="therapies.html">Explore therapies</a>
+          <a class="active" aria-current="page" href="practitioners.html">Find a practice</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="blog.html">Blog</a>
+          <a href="faq.html">FAQ</a>
+          <a href="platform.html">Portal</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      </div>
+      <a class="book-btn" href="practitioners.html">Open finder</a>
+    </header>
+<main class="booking-main">
+      <div class="cp-topline"><div><a href="index.html">Norbu</a><span aria-hidden="true">/</span><span>Appointment enquiry</span></div><button type="button" id="page-motion-toggle" aria-pressed="false">Pause animation</button></div>
+  <section class="booking-intro"><p class="cp-notice">Appointment form preview. For an actual appointment, contact the practice directly through its website or Google Maps.</p><div><span class="profile-kicker">Appointment booking</span><h1>Request an acupuncture visit.</h1><p>Choose a therapist, visit type, preferred date, and time. This MVP prepares the request locally before a real scheduling backend is connected.</p></div><div class="booking-intro-steps"><span><strong>1</strong> Therapist</span><span><strong>2</strong> Visit</span><span><strong>3</strong> Your details</span></div></section>
+  <section class="booking-layout">
+    <form class="booking-form" id="booking-form">
+      <div class="booking-form-section"><span class="booking-step">01</span><div><h2>Choose your therapist</h2><p>The therapist selected from the finder or profile is already filled in.</p></div><label class="booking-field booking-field--wide"><span>Therapist</span><select id="booking-practitioner" name="therapist" required></select></label></div>
+      <div class="booking-form-section"><span class="booking-step">02</span><div><h2>Select the visit</h2><p>Pick an appointment type, date, and available time.</p></div><div class="booking-form-grid"><label class="booking-field"><span>Appointment type</span><select id="booking-type" name="type" required><option value="Initial consultation">Initial consultation - 60 min</option><option value="Follow-up appointment">Follow-up appointment - 30 min</option><option value="Online consultation">Online consultation - 45 min</option></select></label><label class="booking-field"><span>Date</span><input id="booking-date" name="date" type="date" required></label></div><fieldset class="booking-times"><legend>Available times</legend><div id="booking-time-options"></div></fieldset></div>
+      <div class="booking-form-section"><span class="booking-step">03</span><div><h2>Your contact details</h2><p>Used only to prepare the appointment confirmation.</p></div><div class="booking-form-grid"><label class="booking-field"><span>Full name</span><input name="patientName" type="text" autocomplete="name" required></label><label class="booking-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label><label class="booking-field booking-field--wide"><span>What would you like help with?</span><textarea name="note" rows="4" placeholder="A short note is enough."></textarea></label></div></div>
+      <label class="booking-consent"><input type="checkbox" required><span>I confirm that this is a booking request and not emergency care.</span></label><button class="btn btn-primary booking-submit" type="submit">Review appointment</button>
+    </form>
+    <aside class="booking-summary"><span class="profile-kicker">Your selection</span><img id="booking-summary-image" src="" alt=""><h2 id="booking-summary-name">Choose a therapist</h2><p id="booking-summary-specialty"></p><div class="booking-summary-list"><div><span>Clinic</span><strong id="booking-summary-clinic">-</strong></div><div><span>Visit</span><strong id="booking-summary-type">Initial consultation</strong></div><div><span>Date</span><strong id="booking-summary-date">Choose a date</strong></div><div><span>Time</span><strong id="booking-summary-time">Choose a time</strong></div></div><a id="booking-profile-link" href="practitioners.html">View therapist profile</a></aside>
+  </section>
+  <section class="booking-confirmation" id="booking-confirmation" hidden><span class="profile-kicker">Ready to request</span><h2>Your appointment details are prepared.</h2><p id="booking-confirmation-copy"></p><div><a class="btn btn-primary" href="index.html">Return home</a><a class="btn btn-secondary" href="practitioners.html">Browse therapists</a></div></section>
+</main>
+<footer class="site-footer compass-footer">
+      <div class="cf-lead"><div><span class="cf-eyebrow">Your compass for complementary care</span><h2>A little curiosity.<br><em>Your next direction.</em></h2></div><a class="cf-action" href="practitioners.html">Explore practices <span aria-hidden="true">→</span></a></div>
+      <div class="cf-grid"><div class="cf-brand"><a class="brand brand-link" href="index.html" aria-label="Norbu home"><div class="brand-mark" aria-hidden="true"></div><span>Norbu</span></a><p>Discover approaches, compare practice listings and find your own starting point in the Netherlands.</p></div><nav aria-label="Explore Norbu"><h3>Explore</h3><a href="practitioners.html">Find a practice</a><a href="therapies.html">Therapies & approaches</a><a href="quiz.html">Find your starting point</a></nav><nav aria-label="About Norbu"><h3>Get to know Norbu</h3><a href="about.html">Our approach</a><a href="faq.html">Questions & answers</a><a href="blog.html">The journal</a></nav><nav aria-label="Practices by city"><h3>Closer to you</h3><a href="practitioners.html?city=Amsterdam">Amsterdam</a><a href="practitioners.html?city=Rotterdam">Rotterdam</a><a href="practitioners.html?city=Utrecht">Utrecht</a><a href="practitioners.html">All locations →</a></nav></div>
+      <div class="cf-bottom"><span>© <span data-footer-year>2026</span> Norbu</span><span>A directory to explore. Confirm details directly with the practice.</span><a href="#top" data-back-to-top>Back to top ↑</a></div>
+    </footer>
+</div><script src="practitioners-data.js?v=20261006-3" defer></script><script src="script.js?v=20261116-8" defer></script>  <script src="site-shell.js?v=20261116-9" defer></script>
+  <script src="compass-pages.js?v=20261116-8" defer></script>
+</body></html>
+
+
+
+
+
+
+
