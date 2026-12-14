@@ -44,7 +44,7 @@
     const tags = node('div', 'compass-practice-tags');
     (profile.therapies || [profile.specialty]).slice(0, 3).filter(Boolean).forEach((therapy) => tags.append(node('span', '', therapy)));
     const link = node('a', 'compass-text-link', 'Get to know this practice →');
-    link.href = `${profileUrl}?id=${encodeURIComponent(profile.id)}`;
+    link.href = `${profileUrl}${profileUrl.includes('?')?'&':'?'}id=${encodeURIComponent(profile.id)}`;
     body.append(tags, link);
     article.append(picture, body);
     grid.append(article);

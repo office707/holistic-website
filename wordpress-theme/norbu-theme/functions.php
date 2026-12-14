@@ -62,6 +62,16 @@ function norbu_asset_version(string $relative_path): string
     return $modified ? (string) $modified : (string) wp_get_theme()->get('Version');
 }
 
+/**
+ * Real permalink of a theme page, so links also work with plain permalinks
+ * or a changed page address. Falls back to the pretty URL.
+ */
+function norbu_page_url(string $slug): string
+{
+    $page = get_page_by_path($slug);
+    return $page instanceof WP_Post ? (string) get_permalink($page) : home_url('/' . $slug . '/');
+}
+
 function norbu_assets(): void
 {
     $is_practices = is_page('practices');
@@ -98,9 +108,9 @@ function norbu_assets(): void
             'NorbuThemeData',
             array(
                 'assetsUrl'    => trailingslashit(get_theme_file_uri('assets/images')),
-                'practicesUrl' => home_url('/practices/'),
-                'profileUrl'   => home_url('/practice/'),
-                'bookingUrl'   => home_url('/booking/'),
+                'practicesUrl' => norbu_page_url('practices'),
+                'profileUrl'   => norbu_page_url('practice'),
+                'bookingUrl'   => norbu_page_url('booking'),
             )
         );
         $main_dependencies[] = 'norbu-practitioners';
@@ -328,7 +338,7 @@ add_action('after_switch_theme', 'norbu_install_starter_content');
  */
 function norbu_maybe_install_starter_content(): void
 {
-    $content_version = '1.4.0-all-mvp-content';
+    $content_version = '1.4.2-profile-page';
     if ($content_version === get_option('norbu_starter_content_version')) {
         return;
     }

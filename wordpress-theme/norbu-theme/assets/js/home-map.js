@@ -25,7 +25,7 @@
       if (selected?.id === profile.id) article.classList.add('is-selected');
       const info = document.createElement('div'); info.append(text('span', profile.clinic), text('h3', profile.name), text('p', profile.practiceName || profile.specialty));
       const button = text('button', 'Show on map →'); button.type='button'; button.addEventListener('click',()=>select(profile));
-      const link = text('a','View profile'); link.href=`${profileUrl}?id=${encodeURIComponent(profile.id)}`;
+      const link = text('a','View profile'); link.href=`${profileUrl}${profileUrl.includes('?')?'&':'?'}id=${encodeURIComponent(profile.id)}`;
       const actions = document.createElement('div'); actions.className='home-map-card-actions'; actions.append(button,link);
       article.append(info,actions); list.append(article);
     });
@@ -34,7 +34,7 @@
     selected = profile;
     document.getElementById('directory-name').textContent=profile.name;
     document.getElementById('directory-specialty').textContent=`${profile.practiceName || profile.specialty} · ${profile.clinic}`;
-    document.getElementById('directory-profile-link').href=`${profileUrl}?id=${encodeURIComponent(profile.id)}`;
+    document.getElementById('directory-profile-link').href=`${profileUrl}${profileUrl.includes('?')?'&':'?'}id=${encodeURIComponent(profile.id)}`;
     document.getElementById('directory-map-link').href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.locationQuery || profile.clinic)}`;
     iframe.src=`https://www.google.com/maps?q=${encodeURIComponent(profile.locationQuery || profile.clinic)}&z=13&output=embed`;
     preview.hidden=false;renderCards();publish();
@@ -44,7 +44,7 @@
     matches = city.value === 'all' ? profiles : profiles.filter((profile)=>profile.clinic===city.value);
     selected=null;preview.hidden=true;
     document.getElementById('home-map-results-count').textContent=`${matches.length.toLocaleString('en-GB')} profiles`;
-    const href=practicesUrl+(city.value==='all'?'':`?city=${encodeURIComponent(city.value)}`);
+    const href=practicesUrl+(city.value==='all'?'':`${practicesUrl.includes('?')?'&':'?'}city=${encodeURIComponent(city.value)}`);
     document.getElementById('home-map-all-link').href=href;document.getElementById('home-map-more-link').href=href;
     const query=`acupuncture ${city.value==='all'?'Netherlands':city.value}`;
     iframe.src=`https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${city.value==='all'?7:12}&output=embed`;

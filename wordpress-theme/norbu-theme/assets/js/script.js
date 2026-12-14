@@ -64,7 +64,7 @@ if (homePreviewGrid && practitionersForDirectory.length) {
         <span>${escapeDirectoryHtml(practitioner.clinic || 'Needs confirmation')}</span>
         <h3>${escapeDirectoryHtml(practitioner.name)}</h3>
         <p>${escapeDirectoryHtml(practitioner.focus || practitioner.specialty || 'Profile details imported from sample data.')}</p>
-        <a href="${norbuProfileUrl}?id=${escapeDirectoryHtml(practitioner.id)}">View profile</a>
+        <a href="${norbuProfileUrl}${norbuProfileUrl.includes('?')?'&':'?'}id=${escapeDirectoryHtml(practitioner.id)}">View profile</a>
       </div>
     </article>
   `).join('');
@@ -87,7 +87,7 @@ if (directoryList && practitionersForDirectory.length) {
           <h3>${escapeDirectoryHtml(practitioner.name)}</h3>
           <p>${escapeDirectoryHtml(practitioner.focus)}</p>
           <div class="directory-meta"><span>${escapeDirectoryHtml(practitioner.clinic)}</span><span>${escapeDirectoryHtml(practitioner.practiceName || practitioner.source || practitioner.availability)}</span></div>
-          <div class="directory-card-actions"><a class="btn btn-secondary" href="${norbuProfileUrl}?id=${escapeDirectoryHtml(practitioner.id)}">View profile</a><a class="btn btn-primary" href="${mapUrl}" target="_blank" rel="noreferrer">Open Google Maps</a></div>
+          <div class="directory-card-actions"><a class="btn btn-secondary" href="${norbuProfileUrl}${norbuProfileUrl.includes('?')?'&':'?'}id=${escapeDirectoryHtml(practitioner.id)}">View profile</a><a class="btn btn-primary" href="${mapUrl}" target="_blank" rel="noreferrer">Open Google Maps</a></div>
         </div>
       </article>
     `;
@@ -178,7 +178,7 @@ if (
     specialtyField.textContent = `${card.dataset.specialty} - ${card.dataset.clinic} - ${card.dataset.availability}`;
     bioField.textContent = card.dataset.bio;
     mapLink.href = buildMapsUrl(card.dataset.locationQuery);
-    if (directoryProfileLink) directoryProfileLink.href = `${norbuProfileUrl}?id=${card.dataset.id}`;
+    if (directoryProfileLink) directoryProfileLink.href = `${norbuProfileUrl}${norbuProfileUrl.includes('?')?'&':'?'}id=${card.dataset.id}`;
     const nextMapUrl = buildEmbedUrl(card.dataset.locationQuery);
     if (mapFrame.src !== nextMapUrl) mapFrame.src = nextMapUrl;
     publishMapState();
@@ -373,7 +373,7 @@ if (quizForm && quizResult) {
       const statusCopy = availability === 'all' ? 'all listing statuses' : availability.toLowerCase();
       resultCopy.textContent = `Start by browsing ${specialty} profiles in ${cityCopy} with ${statusCopy}. This is only a search direction, not a medical recommendation.`;
     }
-    if (resultLink) resultLink.href = `${norbuPracticesUrl}?${params.toString()}`;
+    if (resultLink) resultLink.href = `${norbuPracticesUrl}${norbuPracticesUrl.includes('?')?'&':'?'}${params.toString()}`;
 
     quizResult.hidden = false;
     quizResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1267,7 +1267,7 @@ if (doctorJournalList && doctorJournalCount && doctorJournalPatientName) {
     text('booking-summary-name', activePractitioner.name);
     text('booking-summary-specialty', `${activePractitioner.specialty} - ${activePractitioner.focus}`);
     text('booking-summary-clinic', activePractitioner.clinic);
-    profileLink.href = `${norbuProfileUrl}?id=${activePractitioner.id}`;
+    profileLink.href = `${norbuProfileUrl}${norbuProfileUrl.includes('?')?'&':'?'}id=${activePractitioner.id}`;
     timeOptions.innerHTML = (activePractitioner.times || []).map((time, index) => `<label><input type="radio" name="time" value="${escapeDirectoryHtml(time)}" ${index === 0 ? 'required' : ''}><span>${escapeDirectoryHtml(time)}</span></label>`).join('');
   };
 
