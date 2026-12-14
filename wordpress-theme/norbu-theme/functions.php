@@ -51,38 +51,48 @@ function norbu_setup(): void
 }
 add_action('after_setup_theme', 'norbu_setup');
 
+/**
+ * Version each asset by its file modification time so browsers and caches
+ * fetch the new file as soon as a deploy changes it.
+ */
+function norbu_asset_version(string $relative_path): string
+{
+    $file = get_theme_file_path($relative_path);
+    $modified = is_readable($file) ? filemtime($file) : false;
+    return $modified ? (string) $modified : (string) wp_get_theme()->get('Version');
+}
+
 function norbu_assets(): void
 {
-    $version = wp_get_theme()->get('Version');
     $is_practices = is_page('practices');
     $is_profile = is_page('practice');
     $is_booking = is_page('booking');
     $is_portal_page = is_page(array('portal', 'my-space', 'practitioner-dashboard'));
     $needs_directory_data = is_front_page() || $is_practices || $is_profile || $is_booking;
 
-    wp_enqueue_style('norbu-base', get_theme_file_uri('assets/css/style.css'), array(), $version);
-    wp_enqueue_style('norbu-shell', get_theme_file_uri('assets/css/site-shell.css'), array('norbu-base'), $version);
-    wp_enqueue_style('norbu-pages', get_theme_file_uri('assets/css/compass-pages.css'), array('norbu-shell'), $version);
-    wp_enqueue_style('norbu-wordpress', get_theme_file_uri('assets/css/wordpress.css'), array('norbu-pages'), $version);
+    wp_enqueue_style('norbu-base', get_theme_file_uri('assets/css/style.css'), array(), norbu_asset_version('assets/css/style.css'));
+    wp_enqueue_style('norbu-shell', get_theme_file_uri('assets/css/site-shell.css'), array('norbu-base'), norbu_asset_version('assets/css/site-shell.css'));
+    wp_enqueue_style('norbu-pages', get_theme_file_uri('assets/css/compass-pages.css'), array('norbu-shell'), norbu_asset_version('assets/css/compass-pages.css'));
+    wp_enqueue_style('norbu-wordpress', get_theme_file_uri('assets/css/wordpress.css'), array('norbu-pages'), norbu_asset_version('assets/css/wordpress.css'));
 
     $main_dependencies = array();
     if (is_front_page()) {
-        wp_enqueue_style('norbu-home', get_theme_file_uri('assets/css/home.css'), array('norbu-shell'), $version);
-        wp_enqueue_style('norbu-discovery', get_theme_file_uri('assets/css/discovery.css'), array('norbu-home'), $version);
+        wp_enqueue_style('norbu-home', get_theme_file_uri('assets/css/home.css'), array('norbu-shell'), norbu_asset_version('assets/css/home.css'));
+        wp_enqueue_style('norbu-discovery', get_theme_file_uri('assets/css/discovery.css'), array('norbu-home'), norbu_asset_version('assets/css/discovery.css'));
     }
     if ($is_practices) {
-        wp_enqueue_style('norbu-finder-layout', get_theme_file_uri('assets/css/finder-layout.css'), array('norbu-pages'), $version);
-        wp_enqueue_style('norbu-discovery', get_theme_file_uri('assets/css/discovery.css'), array('norbu-finder-layout'), $version);
+        wp_enqueue_style('norbu-finder-layout', get_theme_file_uri('assets/css/finder-layout.css'), array('norbu-pages'), norbu_asset_version('assets/css/finder-layout.css'));
+        wp_enqueue_style('norbu-discovery', get_theme_file_uri('assets/css/discovery.css'), array('norbu-finder-layout'), norbu_asset_version('assets/css/discovery.css'));
     }
     if ($is_portal_page) {
-        wp_enqueue_style('norbu-portal', get_theme_file_uri('assets/css/portal.css'), array('norbu-pages'), $version);
+        wp_enqueue_style('norbu-portal', get_theme_file_uri('assets/css/portal.css'), array('norbu-pages'), norbu_asset_version('assets/css/portal.css'));
     }
     if ($is_profile) {
-        wp_enqueue_style('norbu-profile-reviews', get_theme_file_uri('assets/css/profile-reviews.css'), array('norbu-pages'), $version);
-        wp_enqueue_style('norbu-discovery', get_theme_file_uri('assets/css/discovery.css'), array('norbu-profile-reviews'), $version);
+        wp_enqueue_style('norbu-profile-reviews', get_theme_file_uri('assets/css/profile-reviews.css'), array('norbu-pages'), norbu_asset_version('assets/css/profile-reviews.css'));
+        wp_enqueue_style('norbu-discovery', get_theme_file_uri('assets/css/discovery.css'), array('norbu-profile-reviews'), norbu_asset_version('assets/css/discovery.css'));
     }
     if ($needs_directory_data) {
-        wp_enqueue_script('norbu-practitioners', get_theme_file_uri('assets/js/practitioners-data.js'), array(), $version, true);
+        wp_enqueue_script('norbu-practitioners', get_theme_file_uri('assets/js/practitioners-data.js'), array(), norbu_asset_version('assets/js/practitioners-data.js'), true);
         wp_localize_script(
             'norbu-practitioners',
             'NorbuThemeData',
@@ -96,35 +106,35 @@ function norbu_assets(): void
         $main_dependencies[] = 'norbu-practitioners';
     }
 
-    wp_enqueue_script('norbu-main', get_theme_file_uri('assets/js/script.js'), $main_dependencies, $version, true);
-    wp_enqueue_script('norbu-shell', get_theme_file_uri('assets/js/site-shell.js'), array(), $version, true);
-    wp_enqueue_script('norbu-pages', get_theme_file_uri('assets/js/compass-pages.js'), array(), $version, true);
+    wp_enqueue_script('norbu-main', get_theme_file_uri('assets/js/script.js'), $main_dependencies, norbu_asset_version('assets/js/script.js'), true);
+    wp_enqueue_script('norbu-shell', get_theme_file_uri('assets/js/site-shell.js'), array(), norbu_asset_version('assets/js/site-shell.js'), true);
+    wp_enqueue_script('norbu-pages', get_theme_file_uri('assets/js/compass-pages.js'), array(), norbu_asset_version('assets/js/compass-pages.js'), true);
 
     if (is_front_page()) {
-        wp_enqueue_script('norbu-map-config', get_theme_file_uri('assets/js/maps-config.js'), array(), $version, true);
-        wp_enqueue_script('norbu-locations', get_theme_file_uri('assets/js/practitioner-locations.js'), array('norbu-practitioners'), $version, true);
-        wp_enqueue_script('norbu-clusters', get_theme_file_uri('assets/js/map-clusters.js'), array('norbu-locations'), $version, true);
-        wp_enqueue_script('norbu-finder-map', get_theme_file_uri('assets/js/finder-map.js'), array('norbu-clusters', 'norbu-map-config'), $version, true);
-        wp_enqueue_script('norbu-home-map', get_theme_file_uri('assets/js/home-map.js'), array('norbu-practitioners', 'norbu-finder-map'), $version, true);
-        wp_enqueue_script('norbu-city-picker', get_theme_file_uri('assets/js/city-picker.js'), array('norbu-practitioners'), $version, true);
-        wp_enqueue_script('norbu-appointments', get_theme_file_uri('assets/js/appointment-preview.js'), array('norbu-practitioners'), $version, true);
-        wp_enqueue_script('norbu-home', get_theme_file_uri('assets/js/home.js'), array('norbu-practitioners'), $version, true);
+        wp_enqueue_script('norbu-map-config', get_theme_file_uri('assets/js/maps-config.js'), array(), norbu_asset_version('assets/js/maps-config.js'), true);
+        wp_enqueue_script('norbu-locations', get_theme_file_uri('assets/js/practitioner-locations.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/practitioner-locations.js'), true);
+        wp_enqueue_script('norbu-clusters', get_theme_file_uri('assets/js/map-clusters.js'), array('norbu-locations'), norbu_asset_version('assets/js/map-clusters.js'), true);
+        wp_enqueue_script('norbu-finder-map', get_theme_file_uri('assets/js/finder-map.js'), array('norbu-clusters', 'norbu-map-config'), norbu_asset_version('assets/js/finder-map.js'), true);
+        wp_enqueue_script('norbu-home-map', get_theme_file_uri('assets/js/home-map.js'), array('norbu-practitioners', 'norbu-finder-map'), norbu_asset_version('assets/js/home-map.js'), true);
+        wp_enqueue_script('norbu-city-picker', get_theme_file_uri('assets/js/city-picker.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/city-picker.js'), true);
+        wp_enqueue_script('norbu-appointments', get_theme_file_uri('assets/js/appointment-preview.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/appointment-preview.js'), true);
+        wp_enqueue_script('norbu-home', get_theme_file_uri('assets/js/home.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/home.js'), true);
     }
     if ($is_practices) {
-        wp_enqueue_script('norbu-map-config', get_theme_file_uri('assets/js/maps-config.js'), array(), $version, true);
-        wp_enqueue_script('norbu-locations', get_theme_file_uri('assets/js/practitioner-locations.js'), array('norbu-practitioners'), $version, true);
-        wp_enqueue_script('norbu-clusters', get_theme_file_uri('assets/js/map-clusters.js'), array('norbu-locations'), $version, true);
-        wp_enqueue_script('norbu-finder-map', get_theme_file_uri('assets/js/finder-map.js'), array('norbu-clusters', 'norbu-map-config'), $version, true);
-        wp_enqueue_script('norbu-city-picker', get_theme_file_uri('assets/js/city-picker.js'), array('norbu-practitioners'), $version, true);
+        wp_enqueue_script('norbu-map-config', get_theme_file_uri('assets/js/maps-config.js'), array(), norbu_asset_version('assets/js/maps-config.js'), true);
+        wp_enqueue_script('norbu-locations', get_theme_file_uri('assets/js/practitioner-locations.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/practitioner-locations.js'), true);
+        wp_enqueue_script('norbu-clusters', get_theme_file_uri('assets/js/map-clusters.js'), array('norbu-locations'), norbu_asset_version('assets/js/map-clusters.js'), true);
+        wp_enqueue_script('norbu-finder-map', get_theme_file_uri('assets/js/finder-map.js'), array('norbu-clusters', 'norbu-map-config'), norbu_asset_version('assets/js/finder-map.js'), true);
+        wp_enqueue_script('norbu-city-picker', get_theme_file_uri('assets/js/city-picker.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/city-picker.js'), true);
     }
     if ($is_profile) {
-        wp_enqueue_script('norbu-map-config', get_theme_file_uri('assets/js/maps-config.js'), array(), $version, true);
-        wp_enqueue_script('norbu-google-places', get_theme_file_uri('assets/js/google-places.js'), array('norbu-map-config'), $version, true);
-        wp_enqueue_script('norbu-profile-reviews', get_theme_file_uri('assets/js/profile-reviews.js'), array('norbu-google-places'), $version, true);
-        wp_enqueue_script('norbu-appointments', get_theme_file_uri('assets/js/appointment-preview.js'), array('norbu-practitioners'), $version, true);
+        wp_enqueue_script('norbu-map-config', get_theme_file_uri('assets/js/maps-config.js'), array(), norbu_asset_version('assets/js/maps-config.js'), true);
+        wp_enqueue_script('norbu-google-places', get_theme_file_uri('assets/js/google-places.js'), array('norbu-map-config'), norbu_asset_version('assets/js/google-places.js'), true);
+        wp_enqueue_script('norbu-profile-reviews', get_theme_file_uri('assets/js/profile-reviews.js'), array('norbu-google-places'), norbu_asset_version('assets/js/profile-reviews.js'), true);
+        wp_enqueue_script('norbu-appointments', get_theme_file_uri('assets/js/appointment-preview.js'), array('norbu-practitioners'), norbu_asset_version('assets/js/appointment-preview.js'), true);
     }
     if ($is_portal_page) {
-        wp_enqueue_script('norbu-portal', get_theme_file_uri('assets/js/portal.js'), array(), $version, true);
+        wp_enqueue_script('norbu-portal', get_theme_file_uri('assets/js/portal.js'), array(), norbu_asset_version('assets/js/portal.js'), true);
     }
 }
 add_action('wp_enqueue_scripts', 'norbu_assets');
